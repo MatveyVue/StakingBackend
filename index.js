@@ -22,7 +22,18 @@ const { startWithdrawConfirmCron } = require('./cron/withdrawConfirmCron');
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+  origin: 'https://hatestake.vercel.app',
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  credentials: true
+}));
+app.options('*', cors({
+  origin: 'https://hatestake.vercel.app',
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  credentials: true
+}));
 app.use(express.json());
 app.use(apiLimiter);
 
